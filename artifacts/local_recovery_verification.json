@@ -1,0 +1,35 @@
+{
+  "kind": "local_python_reference_checkpoint_restart_matrix",
+  "passed": true,
+  "ticks_generated": 100000,
+  "wire_events": 121163,
+  "accepted_events": 114286,
+  "duplicate_events": 6877,
+  "restarts": [
+    {
+      "after_events": 18174,
+      "sha256": "62d3127220dc1d976529cbd34c1239fadc2d5608274a1d27aa5e4709a2f430ba"
+    },
+    {
+      "after_events": 54523,
+      "sha256": "3b1d0b141c2cd677dead20e115d747b4301c8d8fee92e0bbbf657f84962947d4"
+    },
+    {
+      "after_events": 84814,
+      "sha256": "b5a14eaac36676c36bbdf811674dd36961c0de24ddf6b601173ae4b86b1ea5c7"
+    },
+    {
+      "after_events": 109046,
+      "sha256": "711702ad3032a71455a7f7257d72fed5f96c227218225d7b14f27678b97b2033"
+    }
+  ],
+  "checked": [
+    "exact market bars",
+    "exact portfolio flows",
+    "exact portfolio positions",
+    "dedup state",
+    "invalid-event counts"
+  ],
+  "recorded_at_utc": "2026-11-29T17:48:05.641792+00:00",
+  "limits": "Python reference-process simulation only: NOT Flink/Kafka checkpoint recovery"
+}

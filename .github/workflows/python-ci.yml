@@ -1,0 +1,36 @@
+name: Python unit and contract tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[all]"
+      - name: Run unit tests
+        run: python -m pytest -q
+      - name: Check syntax and static contracts
+        run: |
+          python -m compileall -q src scripts
+          python scripts/check_static_contracts.py
+      - name: Generate independent local evidence
+        run: |
+          python -m marketpulse.cli reference --ticks 10000 --output artifacts/ci_reference.json
+          python -m marketpulse.cli benchmark-reference --ticks 10000 --output artifacts/ci_benchmark.json
+          python scripts/verify_reference_recovery.py --ticks 25000 --output artifacts/ci_recovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-evidence-py${{ matrix.python-version }}
+          path: artifacts/*.json
+          if-no-files-found: ignore

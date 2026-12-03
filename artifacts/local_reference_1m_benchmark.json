@@ -1,0 +1,17 @@
+{
+  "kind": "python_reference_only",
+  "configuration": {
+    "ticks": 1000000,
+    "seed": 42,
+    "fill_every": 7
+  },
+  "processed_unique_events": 1142858,
+  "duplicate_events": 3425,
+  "invalid_events": 0,
+  "bar_windows": 33344,
+  "flow_windows": 33344,
+  "duration_seconds": 6.489985,
+  "unique_events_per_second": 176095.62,
+  "python": "3.13.5",
+  "disclaimer": "Not a distributed Kafka/Flink throughput or p95-latency measurement."
+}

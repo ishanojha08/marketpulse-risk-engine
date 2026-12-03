@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "kind": "offline_immutable_synthetic_archive",
+  "source_file": "demo_events.jsonl",
+  "source_sha256": "e3ebb18ca9e59bb3f0f8fc00dc8c73b09f39e270e4f75e0837ba285dd327cec8",
+  "total_records": 2325,
+  "parts": [
+    {
+      "path": "kind=fill/symbol=AAPL/part-000000.jsonl.gz",
+      "sha256": "a1f487e50d5d0eb4d885758b5e64a1aec6dc3a8b247c68a085ac91cc1e00e19b",
+      "records": 36,
+      "min_event_time_ms": 1798000000000,
+      "max_event_time_ms": 1798000490000
+    },
+    {
+      "path": "kind=fill/symbol=AMZN/part-000001.jsonl.gz",
+      "sha256": "517f93a48eb7e6be409ffc069ea6b53dfe145d23489893a45a9fce4e3df7ba38",
+      "records": 36,
+      "min_event_time_ms": 1798000003500,
+      "max_event_time_ms": 1798000493500
+    },
+    {
+      "path": "kind=fill/symbol=JPM/part-000002.jsonl.gz",
+      "sha256": "625f260004c30ed423cb1be42180752a54b2074d84fa40560c33a921fff7d46f",
+      "records": 36,
+      "min_event_time_ms": 1798000008750,
+      "max_event_time_ms": 1798000498750
+    },
+    {
+      "path": "kind=fill/symbol=META/part-000003.jsonl.gz",
+      "sha256": "ad2a4a2daa19baad3a9182d294167bf393d4c8261a9bb3183a533652795a2107",
+      "records": 37,
+      "min_event_time_ms": 1798000001750,
+      "max_event_time_ms": 1798000491750
+    },
+    {
+      "path": "kind=fill/symbol=MSFT/part-000004.jsonl.gz",
+      "sha256": "3d07277867240fa5a15a29bdafa416b35ebb5907eac1c3c59a4734daf32178f8",
+      "records": 35,
+      "min_event_time_ms": 1798000012250,
+      "max_event_time_ms": 1798000488250
+    },
+    {
+      "path": "kind=fill/symbol=NVDA/part-000005.jsonl.gz",
+      "sha256": "0098a0662f2476e98729f2835c4522f950ee91a0d2d7b8b10c40edde194fc44e",
+      "records": 36,
+      "min_event_time_ms": 1798000010500,
+      "max_event_time_ms": 1798000486500
+    },
+    {
+      "path": "kind=fill/symbol=QQQ/part-000006.jsonl.gz",
+      "sha256": "ac542e0f86f0981d5bb6931b4f9a9dda4a3d157c154343b60f3014885febac03",
+      "records": 37,
+      "min_event_time_ms": 1798000005250,
+      "max_event_time_ms": 1798000495250
+    },
+    {
+      "path": "kind=fill/symbol=SPY/part-000007.jsonl.gz",
+      "sha256": "6cf2cbacb372395be886fbfe319f94cf429666d68e85552fe56e8eafc7f4efe3",
+      "records": 37,
+      "min_event_time_ms": 1798000007000,
+      "max_event_time_ms": 1798000497000
+    },
+    {
+      "path": "kind=tick/symbol=AAPL/part-000008.jsonl.gz",
+      "sha256": "a656177fd91243f41863e8401fec732c3103fccfd386320658b487f4dffb484c",
+      "records": 255,
+      "min_event_time_ms": 1798000000000,
+      "max_event_time_ms": 1798000498000
+    },
+    {
+      "path": "kind=tick/symbol=AMZN/part-000009.jsonl.gz",
+      "sha256": "de2ea69dc94bf26c6fc7262396f511804af5b43599997b4324717e9709d93b66",
+      "records": 257,
+      "min_event_time_ms": 1798000001500,
+      "max_event_time_ms": 1798000499500
+    },
+    {
+      "path": "kind=tick/symbol=JPM/part-000010.jsonl.gz",
+      "sha256": "840ba07c1821ae27f72f52c3e77a6e75c3cc0c807c609d36ba35d41b3c2270a0",
+      "records": 253,
+      "min_event_time_ms": 1797999997750,
+      "max_event_time_ms": 1798000498750
+    },
+    {
+      "path": "kind=tick/symbol=META/part-000011.jsonl.gz",
+      "sha256": "4d42ed0af9619e5cf0af6562b0cc94c33ef42b63e7e2ab9697ffdd5e37ea5cba",
+      "records": 257,
+      "min_event_time_ms": 1798000001750,
+      "max_event_time_ms": 1798000499750
+    },
+    {
+      "path": "kind=tick/symbol=MSFT/part-000012.jsonl.gz",
+      "sha256": "82134d3cd45a89e01079e81406e36a35a22df2c45c657ddd70edb84773bc3995",
+      "records": 253,
+      "min_event_time_ms": 1798000000250,
+      "max_event_time_ms": 1798000498250
+    },
+    {
+      "path": "kind=tick/symbol=NVDA/part-000013.jsonl.gz",
+      "sha256": "15f8504ae4b2a96de5bc4bd41362ca8a398c015058768e14345aec4ccf97ce3f",
+      "records": 254,
+      "min_event_time_ms": 1798000000500,
+      "max_event_time_ms": 1798000498500
+    },
+    {
+      "path": "kind=tick/symbol=QQQ/part-000014.jsonl.gz",
+      "sha256": "30190874fc00c46ecf24c0c4db4c3dc0b9cf179ea10da11b3c62290a9563d6c9",
+      "records": 253,
+      "min_event_time_ms": 1798000001250,
+      "max_event_time_ms": 1798000499250
+    },
+    {
+      "path": "kind=tick/symbol=SPY/part-000015.jsonl.gz",
+      "sha256": "74b8c35494c4ee4c75f0ba81e2bfb2a2572b4609616990969c383d25b15b9920",
+      "records": 253,
+      "min_event_time_ms": 1798000001000,
+      "max_event_time_ms": 1798000499000
+    }
+  ],
+  "note": "Offline gzip JSONL archive. Not a live Kafka-to-S3 sink."
+}
+{
+  "verified": true,
+  "records": 2325,
+  "files": 16
+}

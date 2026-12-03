@@ -1,0 +1,40 @@
+{
+  "kind": "local_verification_report",
+  "generated_at_utc": "2026-11-29T03:39:49.677737+00:00",
+  "local_test_count": 86,
+  "local_tests_passed": 86,
+  "python_compile_passed": true,
+  "javascript_syntax_passed": true,
+  "yaml_and_json_validated": true,
+  "shell_syntax_passed": true,
+  "flink_sql_static_contract_passed": true,
+  "offline_demo_unique_ticks": 2000,
+  "offline_demo_unique_fills": 286,
+  "reference_benchmark": {
+    "kind": "python_reference_only",
+    "configuration": {
+      "ticks": 1000000,
+      "seed": 42,
+      "fill_every": 7
+    },
+    "processed_unique_events": 1142858,
+    "duplicate_events": 3425,
+    "invalid_events": 0,
+    "bar_windows": 33344,
+    "flow_windows": 33344,
+    "duration_seconds": 6.489985,
+    "unique_events_per_second": 176095.62,
+    "python": "3.13.5",
+    "disclaimer": "Not a distributed Kafka/Flink throughput or p95-latency measurement."
+  },
+  "docker_available": false,
+  "distributed_integration_verified": false,
+  "distributed_throughput_measured": false,
+  "checkpoint_recovery_verified": false,
+  "claim_gate": "REJECTED as expected without distributed run",
+  "notes": [
+    "The Python reference benchmark does not use Redpanda, Flink or ClickHouse.",
+    "Source SQL and Compose configuration were inspected but not executed in Docker.",
+    "The project is not certified for live trading or production financial decisions."
+  ]
+}

@@ -1,0 +1,122 @@
+name: marketpulse
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v26.1.14
+    command:
+      - redpanda
+      - start
+      - --smp
+      - '1'
+      - --memory
+      - 1G
+      - --reserve-memory
+      - 0M
+      - --overprovisioned
+      - --kafka-addr
+      - internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr
+      - internal://redpanda:9092,external://localhost:19092
+      - --rpc-addr
+      - redpanda:33145
+      - --advertise-rpc-addr
+      - redpanda:33145
+    ports: ["127.0.0.1:19092:19092"]
+    volumes: ["redpanda_data:/var/lib/redpanda/data"]
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    environment:
+      CLICKHOUSE_DB: market
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: '1'
+    ports: ["127.0.0.1:8123:8123", "127.0.0.1:9000:9000"]
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./infra/clickhouse/init:/docker-entrypoint-initdb.d:ro
+    depends_on:
+      redpanda: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client -q 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 25
+
+  flink-jobmanager:
+    build: {context: ./infra/flink}
+    command: jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        parallelism.default: 2
+        execution.checkpointing.interval: 15s
+        execution.checkpointing.mode: EXACTLY_ONCE
+        state.checkpoints.dir: file:///opt/flink/state/checkpoints
+        state.savepoints.dir: file:///opt/flink/state/savepoints
+    ports: ["127.0.0.1:8081:8081"]
+    volumes:
+      - ./infra/flink/sql:/opt/flink/sql:ro
+      - flink_state:/opt/flink/state
+    depends_on:
+      redpanda: {condition: service_healthy}
+
+  flink-taskmanager:
+    build: {context: ./infra/flink}
+    command: taskmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 4
+        taskmanager.memory.process.size: 2048m
+        parallelism.default: 2
+        state.checkpoints.dir: file:///opt/flink/state/checkpoints
+    volumes:
+      - flink_state:/opt/flink/state
+    depends_on:
+      - flink-jobmanager
+
+  api:
+    build: {context: .}
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ''
+    depends_on:
+      clickhouse: {condition: service_healthy}
+
+  producer:
+    build: {context: .}
+    profiles: ["tools"]
+    environment:
+      MARKETPULSE_BROKER: redpanda:9092
+    command: ["sh", "-c", "sleep infinity"]
+    depends_on:
+      redpanda: {condition: service_healthy}
+
+  prometheus:
+    image: prom/prometheus:v3.4.2
+    profiles: ["observability"]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: ["observability"]
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-local-demo-only}
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+
+volumes:
+  redpanda_data:
+  clickhouse_data:
+  flink_state:
